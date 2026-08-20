@@ -67,8 +67,10 @@ What it measures, and what it publishes anyway:
 
 ### Production work
 
-Three years writing software; the last eight months full-time at **Tailwind Marketing**
-as an AI Software Developer, on an internal multi-channel e-commerce operations
+I finished my degree in 2023 and spent the next two and a half years teaching myself and
+building — including a two-month research internship in late 2024 and the two merged pull
+requests above. Since December 2025 I've been full-time at **Tailwind Marketing** as an
+AI Software Developer, on an internal multi-channel e-commerce operations
 platform — marketplace API integrations, catalog pipelines, an email/SMS notification service, a
 fifteen-tab analytics frontend, and Claude and Gemini in production for classification, extraction and
 review analysis, source-fenced to stored data so the feature reports a gap rather than inventing a
