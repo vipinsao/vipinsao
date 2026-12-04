@@ -10,7 +10,7 @@ a language model, and most of what I ship is the apparatus that catches it.
 🌍 **Remote from India (UTC+5:30)** — 5.5h of daily overlap with Tokyo *and* with Central Europe,
 on one ordinary working day. Full-time, available now. Arithmetic at the bottom.
 
-📧 [vipinc.sao@gmail.com](mailto:vipinc.sao@gmail.com) · [LinkedIn](https://linkedin.com/in/vipinsao) · [Portfolio](https://portfolio-latest-y5jf.vercel.app)
+📧 [vipinc.sao@gmail.com](mailto:vipinc.sao@gmail.com) · [LinkedIn](https://linkedin.com/in/vipinsao) · [Portfolio](https://portfolio-latest-y5jf.vercel.app) · [Freelance on Contra](https://contra.com/vipinsao)
 
 **Merged into projects I don't maintain**
 
