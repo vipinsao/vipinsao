@@ -7,8 +7,8 @@ a language model, and most of what I ship is the apparatus that catches it.
 
 `TypeScript · Node.js · PostgreSQL · React` · retrieval & evaluation · Amazon SP-API
 
-🌍 **Remote from India (UTC+5:30)** — 5.5h of daily overlap with Tokyo *and* with Central Europe,
-on one ordinary working day. Full-time, available now. Arithmetic at the bottom.
+🌍 **Remote from India (UTC+5:30)** — 5.5h of daily overlap with Central Europe and 6.5h with
+Singapore, on one ordinary working day. Full-time, available now. Arithmetic at the bottom.
 
 📧 [vipinc.sao@gmail.com](mailto:vipinc.sao@gmail.com) · [LinkedIn](https://linkedin.com/in/vipinsao) · [Portfolio](https://portfolio-latest-y5jf.vercel.app) · [Freelance on Contra](https://contra.com/vipinsao)
 
@@ -128,14 +128,11 @@ sniffing by binary signature. 195 tests in five seconds, no accounts or database
 
 ### Where I can work
 
-My standard day is 09:00–18:00 IST — an ordinary Indian working day, not a shifted one. Tokyo is
-only +3:30 from here, so against a 09:00–18:00 Tokyo office and a 09:00–17:00 European one, that day
-buys **5.5h with Japan and 5.5h with Central Europe** (4.5h once CET moves to winter time), 6.5h
-with Singapore and 4.5h with the UK. An hour earlier makes Japan 6.5h; an hour later makes Europe
-6.5h.
+My standard day is 09:00–18:00 IST — an ordinary Indian working day, not a shifted one. Against a
+09:00–17:00 European office that day buys **5.5h with Central Europe** (4.5h once CET moves to winter
+time), 6.5h with Singapore and 4.5h with the UK. An hour later makes Europe 6.5h.
 
-**Japan is where I'm trying to get to** — I'd relocate for the right team, and until then Tokyo hours
-cost me nothing from here. Europe and the UK are the live remote track. US roles only work where the
+Indian teams, Singapore, Europe and the UK are the live remote track. US roles only work where the
 company is genuinely async-first: from India I reach US Eastern for about half an hour a day and the
 rest of the US not at all, and I won't pretend otherwise.
 
