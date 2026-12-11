@@ -23,7 +23,7 @@ on one ordinary working day. Full-time, available now. Arithmetic at the bottom.
 
 ---
 
-### Now — AI Software Developer at Tailwind Marketing
+### Now — AI Software Developer at CR Fence & Rail
 
 I finished my degree in 2023 and spent the next two and a half years teaching myself and building,
 including a two-month research internship in late 2024 and both merged PRs above. Since December
