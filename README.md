@@ -1,139 +1,98 @@
 # Vipin Chandra Sao
 
-**Full-stack engineer, backend-leaning** — marketplace API integrations, data pipelines, and
-LLM-backed features in production. I build the measurement as well as the feature: a system that
-returns a *plausible wrong answer* fails the same way whether that answer came from a SQL query or
-a language model, and most of what I ship is the apparatus that catches it.
+**Full-stack developer** with 1 year of production experience building TypeScript applications
+(React, Node.js, PostgreSQL) for a US e-commerce business on five marketplaces: REST APIs, SQL
+migrations, Amazon SP-API and Shopify integrations, and Claude API features with guardrails and
+human approval. I build with Claude Code and test every change.
 
-`TypeScript · Node.js · PostgreSQL · React` · retrieval & evaluation · Amazon SP-API
+`TypeScript · React · Node.js · PostgreSQL · Claude API` · RAG & LLM evals
 
-🌍 **Remote from India (UTC+5:30)** — 5.5h of daily overlap with Central Europe and 6.5h with
-Singapore, on one ordinary working day. Full-time, available now. Arithmetic at the bottom.
+🌍 **Remote from India (UTC+5:30)**, working 09:00–18:00 IST. Open to full-time remote roles.
 
 📧 [vipinc.sao@gmail.com](mailto:vipinc.sao@gmail.com) · [LinkedIn](https://linkedin.com/in/vipinsao) · [Portfolio](https://portfolio-latest-y5jf.vercel.app) · [Freelance on Contra](https://contra.com/vipinsao)
 
-**Merged into projects I don't maintain**
-
-- **[kestra](https://github.com/kestra-io/kestra/pull/12605)** (27.9k★) — PR #12605, merged Nov 2025.
-  Picked up filed issue #12583: the Gantt view rendered "Invalid date" for executions that never
-  started. Added defensive date parsing.
-- **[trufos](https://github.com/EXXETA/trufos/pull/416)** — PR #416, merged Jun 2025. HTTP header
-  autocomplete for an Electron REST client. +495/−74 across 8 files, over several rounds with the
-  maintainer: a `useMemo` pass for re-render cost, then a rework to shadcn's combobox.
-
 ---
 
-### Now — AI Software Developer at CR Fence & Rail
+### Now: AI Software Developer at CR Fence & Rail (Dec 2025 – present, remote)
 
-I finished my degree in 2023 and spent the next two and a half years teaching myself and building,
-including a two-month research internship in late 2024 and both merged PRs above. Since December
-2025 I've been full-time on an internal multi-channel e-commerce operations platform — marketplace
-API integrations, catalog pipelines, an email/SMS notification service, a fifteen-tab analytics
-frontend, and Claude and Gemini in production for classification and extraction, source-fenced to
-stored data so the feature reports a gap rather than inventing a figure.
+- Build and maintain the company's internal operations platform (TypeScript, Node.js, Express,
+  React, PostgreSQL) that runs sales, ads, pricing and fulfillment on five marketplaces in the US
+  and Canada.
+- Primary author of the Marketing Intelligence dashboard: a competitor tracker for Amazon, Wayfair
+  and Home Depot built on real SP-API sales data, plus an AI miner that pulls recurring complaints
+  from competitors' 1- to 3-star reviews.
+- Built an Amazon Ads (PPC) console and a margin-based pricing flow where AI only recommends:
+  guardrails, what-if previews and human approval before any write to Amazon (48 live price
+  recommendations, 0 guardrail violations).
+- Built SKU profitability reports from Amazon DataKiosk that match Seller Central; cut the API
+  health scorecard's load time from 26.4s to 2.7s; wrote 140+ SQL migrations.
+- Own order tracking and shipments: closed 16 tracked production bugs, removed 1,457 units of
+  phantom stock from Shopify listings, and shipped a supplier messaging module with 433 tests.
+- Added Claude API features with safety checks: competitor matching that falls back to rules, a
+  weekly vision check that flags wrong product images, and review summaries that drop any number
+  not in the source text.
+- Build daily with Claude Code (AI coding agent), and review and test every change before release.
 
-Sole author of five production subsystems; 97% of that frontend and 86% of its backend; 180 merged
-PRs and 149 SQL migrations; second of thirteen contributors. About two `fix:` commits per `feat:`.
-
-*Product lines and internal system names omitted; the mechanisms are mine to describe.*
-
-**A dashboard that was confidently wrong for months.** A paginated query looped over ranged offsets
-with no `ORDER BY`. Postgres guarantees no stable row order across separate queries, so successive
-pages overlapped: the loop returned the expected row count, and after de-duplication it was 11.4%
-short. The period-over-period trend read −8.2% when the truth was −14.9% — the bug imitated a
-business story. Identical across five runs, which is exactly why nobody caught it: a stable wrong
-query plan looks like data, not like a defect. Fixed, then written up as a standing rule and an
-audit method for every other ranged pagination loop in the codebase.
-
-**A vendor plan that died on day two of every month.** 5,000 requests, burned in about 48 hours by
-an uncapped five-minute refresh job, then dead for four weeks. I built a Postgres-backed atomic
-budget governor, routed all seven consumers through it, and sized per-consumer daily caps to ~99%
-of plan against a 32-day cycle. The interesting part was the allocation: serving every consumer
-daily is arithmetically impossible inside that budget, so it **rotates rather than covers**. One
-job turned out to have no per-item cursor — it re-fetched the same first N items every run and had
-never reached most of the set, which is starvation wearing the costume of throughput.
-
-**Saying no, with numbers.** Could we mirror listing content across every sales channel
-automatically? I measured rather than estimated and returned a documented *no*: write access on 1 of
-5 channels (I probed each surface live; one API introspected to zero mutations under every grantable
-scope), 33% of targets with complete source content, and 10% image compliance against a ≥2000px hero
-requirement where the median source asset's longest side was 720px — a photography budget, not an
-engineering task.
-
-**Also:** a fail-closed gate on the single writer every live-listing write path converges on, after
-one unguarded write collapsed a product range's images from nine to two · listing-quality checks
-whose reporting treated *never ran* identically to *found nothing*, putting true coverage at 19.3%
-of what the dashboard claimed · a timezone double-offset that made every "day" run 07:00→07:00,
-rewritten timezone-independent and covered by 44 tests across four zones including the 23- and
-25-hour DST days · a metric I shipped and flagged untrustworthy rather than silently correcting.
+**Before this:** I finished my degree in 2023 and spent the next two and a half years teaching
+myself and building, including a two-month research internship in late 2024 and the two merged
+open-source PRs below.
 
 ---
 
 ### Projects
 
-**[Smart Ingredient Analyzer](https://github.com/vipinsao/Smart-Ingredient-Analyzer)** — hybrid
-retrieval over an 839-chunk Open Food Facts corpus, evaluation wired into CI. BM25, dense embeddings
-and reciprocal rank fusion written by hand; no vector database, because at this corpus size a
-brute-force scan is ~322k multiply-adds against a model call measured in hundreds of milliseconds —
-and the code says the argument expires in the low hundreds of thousands of chunks rather than
-pretending it generalises.
+**[Campaign Engine](https://github.com/vipinsao/Campaign_project)** · [live demo](https://campaign-project-ke4v.onrender.com/shop)
+(first load can take ~30s on free hosting). Email/SMS campaign engine: AI reply sorting can only
+add people to the do-not-contact list; prompt changes must pass a golden eval set; quiet hours in
+the recipient's own timezone; each message is claimed by one worker. 610 tests in CI (unit,
+integration, invariants). `TypeScript · Node.js · PostgreSQL · React · Claude API`
 
-The eval set is the part I'd want to be asked about: 58 hand-written questions, 40 with a
-known-correct passage and 18 that test *refusal* rather than recall.
+**[Auth Service](https://github.com/vipinsao/auth-service)**: login service with a React demo UI.
+JWT in httpOnly cookies, refresh tokens that rotate on every use (reusing an old one ends the
+session), role-based access (RBAC) and login lockout; 104 tests on PostgreSQL. I also found and
+fixed a bug in my own code that let any password log in: a missing `await` on `bcrypt.compare`.
+`TypeScript · Express · PostgreSQL · TypeORM · JWT · React · Docker`
 
-- **`npm run eval` gates CI** against a recall@5 floor. Hybrid hits 95% — in about six seconds, no
-  API key needed.
-- **Hybrid does not beat BM25 alone here**, and the ablation table is in the repo rather than deleted
-  from it. Not one query that lexical misses at k=5 and dense finds. Dense stays at reduced weight
-  with the three questions where it earns its place printed by name.
-- **The abstention thresholds are deliberately not F1-optimal.** Tightening cosine from 0.42 to 0.49
-  buys F1 0.88 over 0.84 — and starts refusing `carrageenan`, a real additive the corpus describes.
-  The shipped rule holds 100% abstention precision at 72% recall.
+**[Smart Ingredient Analyzer](https://github.com/vipinsao/Smart-Ingredient-Analyzer)**: RAG app
+that reads a food-label photo and explains each ingredient with a cited source, or says it has none
+instead of guessing. A 58-question eval in CI finds the right source in the top 5 results 95% of the
+time (keyword and hybrid search tied, and the comparison is published in the repo); 113 tests.
+`React · RAG · Tesseract.js OCR · Transformers.js · Groq`
 
-Every verdict must cite a passage that was actually retrieved; a citation that doesn't resolve is
-rejected and the model asked again. Allergen flags and the health score are computed in code, never
-asked of the model. `Node/Express · Transformers.js · Tesseract.js · React · Groq`
-
-**[Auth Service](https://github.com/vipinsao/mern-auth-service)** — RS256 access tokens with pinned
-algorithms; refresh-token rotation with reuse detection, where replaying a rotated token revokes the
-whole family, row-locked so concurrent refreshes can't fork it. 101 tests against a real PostgreSQL,
-0 advisories. I also found an authentication bypass in my own code here: a missing `await` on
-`bcrypt.compare` let an un-awaited Promise pass the check, so any password was accepted.
-`TypeScript · Express · PostgreSQL · TypeORM · Jest`
-
-**[AI Interview Platform](https://github.com/vipinsao/ai-interview-platform)** — voice mock
-interviews scored per answer against explicit criteria, on the browser-native Web Speech API; 76.8 kB
-of route JS became 13.5 kB when the paid voice SDK came out. Scores are written server-side as
-issued, so a candidate can't supply their own. `Next.js · Supabase · shadcn/ui`
-
-**[Social Share](https://github.com/vipinsao/ai-saas-webapp)** — every platform's crop from one
-upload, processed locally with `sharp`. Owner-scoped storage, path-traversal validation, upload
-sniffing by binary signature. 195 tests in five seconds, no accounts or database needed.
-`Next.js · TypeScript · Prisma · sharp · Clerk`
+**[Social Share](https://github.com/vipinsao/ai-saas-webapp)**: upload an image once and get every
+social platform's crop, processed locally with `sharp`, scoped per user and quota-capped; 187
+tests in about five seconds. `Next.js · TypeScript · Prisma · sharp · Clerk`
 
 ---
 
-### Stack
+### Open source (merged into projects I don't maintain)
+
+- **[kestra](https://github.com/kestra-io/kestra/pull/12605)** (30k+★): PR #12605, merged Nov 2025.
+  Diagnosed issue #12583 and added defensive date parsing to fix the Gantt view's "Invalid date"
+  for never-started executions.
+- **[EXXETA/trufos](https://github.com/EXXETA/trufos/pull/416)**: PR #416, merged Jun 2025. Built
+  HTTP header autocomplete for an Electron REST client (+495/−74 lines, 8 files), refined through
+  maintainer review.
+
+---
+
+### Skills
 
 | | |
 |---|---|
 | **Languages** | TypeScript · JavaScript · SQL · Python |
-| **Backend** | Node.js · Express · PostgreSQL · TypeORM · Prisma · Supabase · REST APIs |
-| **Frontend** | React · Next.js · Tailwind · shadcn/ui |
-| **AI / retrieval** | BM25 · dense embeddings · RRF · labelled eval sets · abstention & citation enforcement · Claude · Gemini · Groq · Transformers.js |
-| **Integrations** | Amazon SP-API · Twilio · Shopify · Cloudinary · scheduled jobs · Playwright |
-| **Infra** | Docker · GitHub Actions · OpenTelemetry · DigitalOcean · Vercel |
+| **Frontend** | React.js · Next.js · Tailwind CSS |
+| **Backend** | Node.js · Express.js · REST APIs · GraphQL · webhooks · job queues |
+| **Databases** | PostgreSQL · MongoDB · Supabase · data modeling · SQL migrations |
+| **AI / LLM** | Claude API (tool use, vision) · RAG · embeddings · prompt engineering · LLM evals · Claude Code |
+| **Tools** | Git · Docker · Jest · Playwright (E2E) · GitHub Actions · Linux |
 
 ---
 
 ### Where I can work
 
-My standard day is 09:00–18:00 IST — an ordinary Indian working day, not a shifted one. Against a
-09:00–17:00 European office that day buys **5.5h with Central Europe** (4.5h once CET moves to winter
-time), 6.5h with Singapore and 4.5h with the UK. An hour later makes Europe 6.5h.
+My standard day is 09:00–18:00 IST. That gives about 4.5–5.5h of overlap with Central Europe
+(depending on daylight saving), 6.5h with Singapore and 3.5–4.5h with the UK. US teams work best
+with me where the team is async-first.
 
-Indian teams, Singapore, Europe and the UK are the live remote track. US roles only work where the
-company is genuinely async-first: from India I reach US Eastern for about half an hour a day and the
-rest of the US not at all, and I won't pretend otherwise.
-
-📧 [vipinc.sao@gmail.com](mailto:vipinc.sao@gmail.com) — I reply within 24 hours.
+📧 [vipinc.sao@gmail.com](mailto:vipinc.sao@gmail.com): I reply within 24 hours.
