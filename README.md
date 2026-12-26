@@ -62,7 +62,7 @@ not answer quality; keyword search alone does just as well, and the repo says so
 `React · RAG · Tesseract.js OCR · Transformers.js · Groq`
 
 **[Social Share](https://github.com/vipinsao/ai-saas-webapp)**: upload an image once and get every
-social platform's crop, processed locally with `sharp`, scoped per user and quota-capped; 187
+social platform's crop, processed locally with `sharp`, scoped per user and quota-capped; 195
 tests in about five seconds. `Next.js · TypeScript · Prisma · sharp · Clerk`
 
 ---
