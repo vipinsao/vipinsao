@@ -1,9 +1,9 @@
 # Vipin Chandra Sao
 
-**Full-stack developer** with 1 year of production experience building and maintaining TypeScript
-applications with React, Node.js, Express and PostgreSQL. Experienced in developing REST APIs,
-integrating platforms such as Amazon SP-API and Shopify, and improving database performance. Strong
-focus on backend engineering, automated testing and end-to-end feature ownership.
+**Full-stack developer** with 1 year of production experience in TypeScript, React, Node.js, Express
+and PostgreSQL, working on a US e-commerce operations platform. Strongest in backend work:
+marketplace API integrations (Amazon SP-API, Shopify), SQL performance and production debugging. I
+also build LLM features with the Claude API, with rules in code and human approval around the model.
 
 `TypeScript · React · Node.js · PostgreSQL · Claude API` · RAG & LLM evals
 
@@ -15,27 +15,24 @@ focus on backend engineering, automated testing and end-to-end feature ownership
 
 ### Now: AI Software Developer at CR Fence & Rail (Dec 2025 – present, remote)
 
-- Build and maintain a production e-commerce operations platform (TypeScript, React, Node.js,
-  Express, PostgreSQL) that runs sales, advertising, pricing and fulfillment on five marketplaces in
-  the US and Canada.
-- Cut the API health dashboard's load time from **26.4s to 2.7s**: timed each step, moved the
-  counting of 32,000+ rows from Node.js into PostgreSQL functions, and ran independent queries in
-  parallel.
-- Main developer of the Marketing Intelligence dashboard: tracks competitors on Amazon, Wayfair and
-  Home Depot alongside real Amazon SP-API sales data, and uses AI to find recurring complaints in
-  1- to 3-star competitor reviews.
-- Built an Amazon Ads (PPC) console that suggests bids from each product's profit margin, and a
-  pricing tool with guardrails, what-if previews and human approval before any write (48
-  recommendations on live data, 0 guardrail violations).
-- Own order tracking and shipping: fixed 19 tracked production bugs, mostly in marketplace and
-  inventory syncs, and stopped Shopify from advertising 1,457 units that could not be shipped.
-- Built SKU profit reports on Amazon DataKiosk with sales totals that match Seller Central; wrote
-  150+ SQL migrations.
-- Built a supplier messaging page that shows SMS, WhatsApp and email in one thread; the module ships
-  with 433 passing tests.
-- Added Claude API features backed by checks in code: rules reject wrong competitor matches, a
-  weekly image check flags wrong product photos, and review summaries drop any number not in the
-  source.
+- Build and maintain a production operations platform that runs sales, ads, pricing and fulfillment
+  across five marketplaces in the US and Canada.
+- Cut a monitoring dashboard's load time from **26.4s to 2.7s**: it was fetching 32,000+ rows page by
+  page only to count them. Moved the counting into PostgreSQL functions and ran independent queries
+  in parallel.
+- Stopped Shopify from selling **1,457 units** it could not ship: traced them to locations that only
+  mirror other warehouses, then corrected those with a script that has a dry run, a snapshot,
+  rollback and read-back checks.
+- Fixed shipping-label purchases that failed on API rate limits (HTTP 429): moved all 70 call sites
+  to one throttled client that only retries when a repeat purchase is impossible.
+- Main developer of a competitor-tracking dashboard (Amazon, Wayfair, Home Depot); replaced estimated
+  sales for the company's own products with real Amazon SP-API data.
+- Wrote about 150 SQL migrations, and built SKU profit reports whose sales totals match Amazon Seller
+  Central.
+- Built an AI pricing tool on the Claude API: code holds every suggested price to margin and
+  daily-change limits, and a person must approve it before it can be sent to Amazon.
+- Fixed AI competitor matching after the model rated spray paint a 0.99 match for a handrail cover:
+  rules in code now reject unrelated products first.
 
 **Before this:** I finished my degree in 2023 and spent the next two and a half years teaching
 myself and building, including a two-month research internship in late 2024 and the two merged
@@ -59,8 +56,9 @@ fixed a bug in my own code that let any password log in: a missing `await` on `b
 
 **[Smart Ingredient Analyzer](https://github.com/vipinsao/Smart-Ingredient-Analyzer)** · [live demo](https://smart-ingredient-analyzer.vercel.app).
 RAG app that reads a food-label photo and explains each ingredient with a cited source, or says it has none
-instead of guessing. A 58-question eval in CI finds the right source in the top 5 results 95% of the
-time (keyword and hybrid search tied, and the comparison is published in the repo); 113 tests.
+instead of guessing. On a 58-question test set, the right passage is in the top 5 for 38 of the 40
+answerable questions (95%), and 13 of the 18 unanswerable ones are refused. That measures retrieval,
+not answer quality; keyword search alone does just as well, and the repo says so. 113 tests.
 `React · RAG · Tesseract.js OCR · Transformers.js · Groq`
 
 **[Social Share](https://github.com/vipinsao/ai-saas-webapp)**: upload an image once and get every
@@ -86,7 +84,7 @@ tests in about five seconds. `Next.js · TypeScript · Prisma · sharp · Clerk`
 |---|---|
 | **Languages** | TypeScript · JavaScript · SQL · Python |
 | **Frontend** | React.js · Next.js · Tailwind CSS |
-| **Backend** | Node.js · Express.js · REST APIs · GraphQL · webhooks · job queues |
+| **Backend** | Node.js · Express.js · REST APIs · GraphQL · webhooks · job queues · JWT authentication |
 | **Databases** | PostgreSQL · MongoDB · Supabase · data modeling · SQL migrations · query optimization |
 | **AI / LLM** | Claude API (tool use, vision) · RAG · embeddings · prompt engineering · LLM evals · AI guardrails |
 | **Testing & Engineering** | Jest · Playwright · unit, integration and E2E testing · Docker |
