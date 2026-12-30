@@ -35,8 +35,8 @@ also build LLM features with the Claude API, with rules in code and human approv
   rules in code now reject unrelated products first.
 
 **Before this:** I finished my degree in 2023 and spent the next two and a half years teaching
-myself and building, including a two-month research internship in late 2024 and the two merged
-open-source PRs below.
+myself and building, including a two-month research internship in late 2024 and the two
+open-source pull requests below.
 
 ---
 
@@ -67,14 +67,14 @@ tests in about five seconds. `Next.js · TypeScript · Prisma · sharp · Clerk`
 
 ---
 
-### Open source (merged into projects I don't maintain)
+### Open source (projects I don't maintain)
 
 - **[kestra](https://github.com/kestra-io/kestra/pull/12605)** (30k+★): PR #12605, merged Nov 2025.
-  Diagnosed issue #12583 and added defensive date parsing to fix the Gantt view's "Invalid date"
-  for never-started executions.
+  Investigated issue #12583 ("Invalid date" in the Gantt view) and opened the pull request; the
+  maintainer replaced my guards with a simpler fix and merged it.
 - **[EXXETA/trufos](https://github.com/EXXETA/trufos/pull/416)**: PR #416, merged Jun 2025. Built
-  HTTP header autocomplete for an Electron REST client (+495/−74 lines, 8 files), refined through
-  maintainer review.
+  the first version of HTTP header autocomplete for an Electron REST client; the maintainer refined
+  it and merged it.
 
 ---
 
